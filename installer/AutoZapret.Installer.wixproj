@@ -1,0 +1,14 @@
+<Project Sdk="WixToolset.Sdk/6.0.2">
+  <PropertyGroup>
+    <OutputName>AutoZapret-x64</OutputName>
+    <Platform>x64</Platform>
+    <AppPublish Condition="'$(AppPublish)' == ''">$(MSBuildThisFileDirectory)..\artifacts\publish\app\</AppPublish>
+    <ServicePublish Condition="'$(ServicePublish)' == ''">$(MSBuildThisFileDirectory)..\artifacts\publish\service\</ServicePublish>
+    <DefineConstants>ProductVersion=$(Version)</DefineConstants>
+    <SuppressIces>ICE60</SuppressIces>
+  </PropertyGroup>
+  <ItemGroup>
+    <BindPath Include="$(AppPublish)" BindName="app" />
+    <BindPath Include="$(ServicePublish)" BindName="service" />
+  </ItemGroup>
+</Project>

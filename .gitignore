@@ -1,0 +1,16 @@
+bin/
+obj/
+.vs/
+.idea/
+TestResults/
+artifacts/
+.devdata/
+.dotnet/
+*.user
+*.suo
+*.log
+*.db
+*.db-shm
+*.db-wal
+/AutoZapret.exe
+/src/AutoZapret.App/Assets/AutoZapret-logo-prompt.txt

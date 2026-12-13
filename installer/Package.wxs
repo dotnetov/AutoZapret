@@ -1,0 +1,39 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package Name="AutoZapret" Manufacturer="AutoZapret" Version="$(var.ProductVersion)" UpgradeCode="54F9D3E2-9A4D-49C7-9CF5-14C9DBF479D3" Scope="perMachine">
+    <SummaryInformation Description="AutoZapret — управление zapret для Windows 10 и Windows 11" Manufacturer="AutoZapret" />
+    <MajorUpgrade DowngradeErrorMessage="Установлена более новая версия AutoZapret." />
+    <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
+    <Icon Id="AutoZapretIcon" SourceFile="..\src\AutoZapret.App\Assets\AutoZapret.ico" />
+    <Property Id="ARPPRODUCTICON" Value="AutoZapretIcon" />
+
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="INSTALLFOLDER" Name="AutoZapret">
+        <Directory Id="APPDIR" Name="App" />
+        <Directory Id="SERVICEDIR" Name="Service" />
+      </Directory>
+    </StandardDirectory>
+    <StandardDirectory Id="ProgramMenuFolder">
+      <Directory Id="AutoZapretMenuFolder" Name="AutoZapret" />
+    </StandardDirectory>
+
+    <Files Include="!(bindpath.app)**" Directory="APPDIR">
+      <Exclude Files="!(bindpath.app)AutoZapret.exe" />
+    </Files>
+    <Files Include="!(bindpath.service)**" Directory="SERVICEDIR">
+      <Exclude Files="!(bindpath.service)AutoZapret.Service.exe" />
+    </Files>
+
+    <Component Directory="APPDIR">
+      <File Id="AutoZapretExe" Source="!(bindpath.app)AutoZapret.exe" KeyPath="yes">
+        <Shortcut Id="StartMenuShortcut" Directory="AutoZapretMenuFolder" Name="AutoZapret" WorkingDirectory="APPDIR" Advertise="yes" />
+      </File>
+      <RemoveFolder Id="RemoveAutoZapretMenuFolder" Directory="AutoZapretMenuFolder" On="uninstall" />
+    </Component>
+
+    <Component Directory="SERVICEDIR">
+      <File Id="AutoZapretServiceExe" Source="!(bindpath.service)AutoZapret.Service.exe" KeyPath="yes" />
+      <ServiceInstall Id="InstallAutoZapretService" Name="AutoZapret.Service" DisplayName="AutoZapret Service" Description="Управляет zapret, проверками доступности и DNS без повышения прав UI." Type="ownProcess" Start="auto" Account="LocalSystem" ErrorControl="normal" />
+      <ServiceControl Id="ControlAutoZapretService" Name="AutoZapret.Service" Start="install" Stop="both" Remove="uninstall" Wait="yes" />
+    </Component>
+  </Package>
+</Wix>

@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/AutoZapret.Core/AutoZapret.Core.csproj" />
+    <Project Path="src/AutoZapret.Protocol/AutoZapret.Protocol.csproj" />
+    <Project Path="src/AutoZapret.Infrastructure/AutoZapret.Infrastructure.csproj" />
+    <Project Path="src/AutoZapret.Service/AutoZapret.Service.csproj" />
+    <Project Path="src/AutoZapret.App/AutoZapret.App.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/AutoZapret.Tests/AutoZapret.Tests.csproj" />
+  </Folder>
+</Solution>
+

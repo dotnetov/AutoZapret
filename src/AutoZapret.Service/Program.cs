@@ -1,0 +1,35 @@
+using AutoZapret.Core;
+using AutoZapret.Infrastructure;
+using AutoZapret.Service;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Hosting;
+
+var builder = Host.CreateApplicationBuilder(args);
+builder.Services.AddWindowsService(options => options.ServiceName = "AutoZapret Service");
+var appPaths = new AppPaths();
+builder.Services.AddSingleton(appPaths);
+builder.Logging.AddProvider(new DailyFileLoggerProvider(appPaths));
+builder.Services.AddSingleton<IStateStore, SqliteStateStore>();
+builder.Services.AddSingleton<IStrategyImporter, StrategyImporter>();
+builder.Services.AddSingleton<IRuntimeStrategyResolver, RuntimeStrategyResolver>();
+builder.Services.AddSingleton<IDbdEngineStartGuard>(_ => new DbdEngineStartGuard());
+builder.Services.AddSingleton<IEngineCoordinator, EngineCoordinator>();
+builder.Services.AddSingleton<IProbeExecutor, ProbeExecutor>();
+builder.Services.AddSingleton<IServiceHealthChecker, ServiceHealthChecker>();
+builder.Services.AddSingleton<INetworkProfileProvider, NetworkProfileProvider>();
+builder.Services.AddSingleton<IBenchmarkCoordinator, BenchmarkCoordinator>();
+builder.Services.AddSingleton<IDnsManager, WindowsDnsManager>();
+builder.Services.AddSingleton<IWinHttpProxyService, WinHttpProxyService>();
+builder.Services.AddSingleton<DbdEacCompatibilityMonitor>();
+builder.Services.AddSingleton<IDbdEacCompatibilityService>(provider => provider.GetRequiredService<DbdEacCompatibilityMonitor>());
+builder.Services.AddSingleton(new HttpClient());
+builder.Services.AddSingleton<IPackageUpdateService, PackageUpdateService>();
+builder.Services.AddSingleton<IPackageFileService, PackageFileService>();
+builder.Services.AddSingleton<ProtectionOperationGate>();
+builder.Services.AddSingleton<ControlRequestDispatcher>();
+builder.Services.AddHostedService<StartupWorker>();
+builder.Services.AddHostedService(provider => provider.GetRequiredService<DbdEacCompatibilityMonitor>());
+builder.Services.AddHostedService<NamedPipeControlServer>();
+builder.Services.AddHostedService<AutoSwitchMonitor>();
+
+await builder.Build().RunAsync();

@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>AutoZapret.Infrastructure</AssemblyName>
+    <RootNamespace>AutoZapret.Infrastructure</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="AutoZapret.Tests" />
+    <ProjectReference Include="../AutoZapret.Core/AutoZapret.Core.csproj" />
+    <ProjectReference Include="../AutoZapret.Protocol/AutoZapret.Protocol.csproj" />
+    <PackageReference Include="Microsoft.Data.Sqlite" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" />
+    <PackageReference Include="SQLitePCLRaw.bundle_e_sqlite3" />
+  </ItemGroup>
+</Project>

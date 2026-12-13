@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>AutoZapret.Protocol</AssemblyName>
+    <RootNamespace>AutoZapret.Protocol</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../AutoZapret.Core/AutoZapret.Core.csproj" />
+  </ItemGroup>
+</Project>
+

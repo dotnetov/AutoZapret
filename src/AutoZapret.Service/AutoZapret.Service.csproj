@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk.Worker">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>AutoZapret.Service</AssemblyName>
+    <RootNamespace>AutoZapret.Service</RootNamespace>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../AutoZapret.Core/AutoZapret.Core.csproj" />
+    <ProjectReference Include="../AutoZapret.Protocol/AutoZapret.Protocol.csproj" />
+    <ProjectReference Include="../AutoZapret.Infrastructure/AutoZapret.Infrastructure.csproj" />
+    <PackageReference Include="Microsoft.Extensions.Hosting.WindowsServices" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <IsTestProject>true</IsTestProject>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../src/AutoZapret.App/ApplicationUpdater.cs" Link="ApplicationUpdater.cs" />
+    <ProjectReference Include="../../src/AutoZapret.Core/AutoZapret.Core.csproj" />
+    <ProjectReference Include="../../src/AutoZapret.Protocol/AutoZapret.Protocol.csproj" />
+    <ProjectReference Include="../../src/AutoZapret.Infrastructure/AutoZapret.Infrastructure.csproj" />
+    <ProjectReference Include="../../src/AutoZapret.Service/AutoZapret.Service.csproj" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit.v3" />
+    <PackageReference Include="xunit.runner.visualstudio">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+</Project>

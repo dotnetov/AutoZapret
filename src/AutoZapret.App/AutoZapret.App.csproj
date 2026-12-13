@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>AutoZapret</AssemblyName>
+    <RootNamespace>AutoZapret.App</RootNamespace>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\AutoZapret.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../AutoZapret.Core/AutoZapret.Core.csproj" />
+    <ProjectReference Include="../AutoZapret.Protocol/AutoZapret.Protocol.csproj" />
+    <PackageReference Include="CommunityToolkit.Mvvm" />
+    <PackageReference Include="H.NotifyIcon.Wpf" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Assets\AutoZapret-logo.png" />
+    <Resource Include="Assets\AutoZapret-tray.png" />
+    <Resource Include="Assets\AutoZapret.ico" />
+  </ItemGroup>
+<ItemGroup><Resource Include="Logos/*.png" /></ItemGroup>
+</Project>
