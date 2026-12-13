@@ -72,6 +72,38 @@ public sealed class ApplicationUpdaterTests : IDisposable
         Assert.False(File.Exists(updater.Installer));
     }
 
+    [Fact]
+    public async Task ChangelogUsesInstalledTagAndOnlyItsChanges()
+    {
+        using var http = new HttpClient(new Handler(request =>
+        {
+            Assert.Equal("/repos/dotnetov/AutoZapret/releases/tags/v1.7.1", request.RequestUri!.AbsolutePath);
+            return new HttpResponseMessage { Content = new StringContent(JsonSerializer.Serialize(new
+            {
+                tag_name = "v1.7.1", draft = false, prerelease = false,
+                body = "Intro\r\n## Changelog\r\n- **Первое**\n### Ещё\n* Второе\n## Установка\nСкачать"
+            })) };
+        }));
+        var updater = new ApplicationUpdater(http, root, new Version(1, 7, 1));
+        Assert.Equal(new[] { "Первое", "Второе" }, await updater.ChangelogAsync(TestContext.Current.CancellationToken));
+    }
+
+    [Theory]
+    [InlineData("1.7.1", false, false, 1)]
+    [InlineData("1.7.2", false, false, 0)]
+    [InlineData("1.7.1", true, false, 0)]
+    [InlineData("1.7.1", false, true, 0)]
+    public async Task ChangelogChecksUnprefixedRelease(string tag, bool draft, bool prerelease, int count)
+    {
+        using var http = new HttpClient(new Handler(request =>
+            request.RequestUri!.AbsolutePath.EndsWith("/v1.7.1")
+                ? new HttpResponseMessage(HttpStatusCode.NotFound)
+                : new HttpResponseMessage { Content = new StringContent(JsonSerializer.Serialize(new
+                    { tag_name = tag, draft, prerelease, body = "Описание" })) }));
+        var updater = new ApplicationUpdater(http, root, new Version(1, 7, 1));
+        Assert.Equal(count, (await updater.ChangelogAsync(TestContext.Current.CancellationToken)).Length);
+    }
+
     private sealed class Handler(Func<HttpRequestMessage, HttpResponseMessage> respond) : HttpMessageHandler
     {
         protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken) =>

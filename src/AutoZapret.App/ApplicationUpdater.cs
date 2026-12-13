@@ -61,6 +61,46 @@ internal sealed class ApplicationUpdater(HttpClient client, string directory, Ve
         }
     }
 
+    internal async Task<string[]> ChangelogAsync(CancellationToken token)
+    {
+        foreach (var tag in new[] { $"v{installed}", installed.ToString() })
+        {
+            using var request = new HttpRequestMessage(HttpMethod.Get, $"https://api.github.com/repos/{Repository}/releases/tags/{tag}");
+            request.Headers.UserAgent.ParseAdd($"AutoZapret/{installed}");
+            using var response = await client.SendAsync(request, token).ConfigureAwait(false);
+            if (response.StatusCode == HttpStatusCode.NotFound) continue;
+            response.EnsureSuccessStatusCode();
+            using var json = JsonDocument.Parse(await response.Content.ReadAsByteArrayAsync(token).ConfigureAwait(false));
+            var root = json.RootElement;
+            if (root.GetProperty("tag_name").GetString() != tag || root.GetProperty("draft").GetBoolean() ||
+                root.GetProperty("prerelease").GetBoolean() || root.GetProperty("body").ValueKind != JsonValueKind.String)
+                return [];
+            return ParseChangelog(root.GetProperty("body").GetString()!);
+        }
+        return [];
+    }
+
+    internal static string[] ParseChangelog(string body)
+    {
+        var lines = body.Split('\n', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries);
+        var heading = Array.FindIndex(lines, line => line.StartsWith('#') &&
+            line.TrimStart('#', ' ').Equals("Changelog", StringComparison.OrdinalIgnoreCase));
+        var depth = heading < 0 ? 0 : lines[heading].Length - lines[heading].TrimStart('#').Length;
+        var items = new List<string>();
+        foreach (var line in lines.Skip(heading + 1))
+        {
+            if (line.StartsWith('#'))
+            {
+                if (line.Length - line.TrimStart('#').Length <= depth) break;
+                continue;
+            }
+            var text = line.StartsWith("- ") || line.StartsWith("* ") || line.StartsWith("+ ") ? line[2..] : line;
+            text = text.Replace("**", "").Replace("`", "").Trim();
+            if (text.Length > 0) items.Add(text);
+        }
+        return items.ToArray();
+    }
+
     internal async Task<AppRelease?> LatestAsync(CancellationToken token)
     {
         using var request = new HttpRequestMessage(HttpMethod.Get, $"https://api.github.com/repos/{Repository}/releases/latest");

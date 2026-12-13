@@ -10,6 +10,7 @@
         Icon="/AutoZapret;component/Assets/AutoZapret.ico"
         Background="{DynamicResource Bg}">
     <Grid>
+    <Grid x:Name="Workspace">
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="236" />
             <ColumnDefinition Width="*" />
@@ -1156,6 +1157,7 @@
                                                        Style="{StaticResource SectionTitleText}" />
                                             <WrapPanel Margin="0,10,0,0">
                                                 <Button Content="Проверить" Command="{Binding CheckApplicationUpdateCommand}" Style="{StaticResource CompactButton}" Margin="0,0,8,0"/>
+                                                <Button x:Name="ShowChanges" Content="Что нового" Click="OpenChangelog" Style="{StaticResource CompactButton}" Margin="0,0,8,0"/>
                                                 <TextBlock Text="{Binding UpdateMessage}" TextWrapping="Wrap" Style="{StaticResource CaptionText}" VerticalAlignment="Center"/>
                                             </WrapPanel>
                                             <CheckBox Content="Автоматически проверять обновления"
@@ -1238,5 +1240,29 @@
                 </Button>
             </StackPanel>
         </Border>
+    </Grid>
+        <Grid x:Name="ChangesOverlay" Background="#80000000" Visibility="Collapsed" PreviewKeyDown="ChangelogKeyDown">
+            <Border Width="500" VerticalAlignment="Center" Style="{StaticResource CardStyle}"
+                    Background="{DynamicResource PopupSurface}" Padding="24">
+                <StackPanel>
+                    <DockPanel>
+                        <TextBlock x:Name="ChangesVersion" DockPanel.Dock="Right" Style="{StaticResource CaptionText}" VerticalAlignment="Center"/>
+                        <TextBlock Text="Что нового" Style="{StaticResource SectionTitleText}" FontSize="22"/>
+                    </DockPanel>
+                    <ScrollViewer x:Name="ChangesScroll" MaxHeight="350" VerticalScrollBarVisibility="Auto" Margin="0,12,0,20">
+                        <ItemsControl x:Name="ChangesList">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border BorderBrush="{DynamicResource Stroke}" BorderThickness="0,1,0,0" Padding="0,12">
+                                        <TextBlock Text="{Binding}" TextWrapping="Wrap" FontSize="14" LineHeight="21" Margin="0,0,8,0"/>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+                    <Button x:Name="CloseChanges" Content="Понятно" HorizontalAlignment="Right" MinWidth="100" Click="CloseChangelog"/>
+                </StackPanel>
+            </Border>
+        </Grid>
     </Grid>
 </Window>

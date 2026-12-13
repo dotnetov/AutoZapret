@@ -43,6 +43,7 @@ public partial class App : Application
         CreateTray();
         if (!e.Args.Contains("--minimized", StringComparer.OrdinalIgnoreCase)) ShowWindow();
         await _window.ViewModel.InitializeAsync();
+        _window.EnableChangelog();
     }
 
     private void CreateTray()

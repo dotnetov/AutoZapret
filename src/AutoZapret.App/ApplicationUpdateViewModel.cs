@@ -10,7 +10,8 @@ namespace AutoZapret.App;
 public partial class MainViewModel
 {
     private static readonly HttpClient UpdateClient = new() { Timeout = TimeSpan.FromSeconds(30) };
-    private static readonly Version InstalledVersion = GetInstalledVersion();
+    internal static readonly Version InstalledVersion = GetInstalledVersion();
+    internal Task<string[]> GetChangelogAsync() => appUpdater.ChangelogAsync(_pollCancellation.Token);
     private readonly ApplicationUpdater appUpdater = new(UpdateClient,
         Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "AutoZapret", "Updates"),
         InstalledVersion);

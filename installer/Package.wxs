@@ -24,6 +24,7 @@
     </Files>
 
     <Component Directory="APPDIR">
+      <RegistryValue Root="HKLM" Key="Software\Xinoki\AutoZapret" Name="PreviousProducts" Type="string" Value="[WIX_UPGRADE_DETECTED]" />
       <File Id="AutoZapretExe" Source="!(bindpath.app)AutoZapret.exe" KeyPath="yes">
         <Shortcut Id="StartMenuShortcut" Directory="AutoZapretMenuFolder" Name="AutoZapret" WorkingDirectory="APPDIR" Advertise="yes" />
       </File>
