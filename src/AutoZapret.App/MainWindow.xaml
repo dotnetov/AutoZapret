@@ -10,7 +10,7 @@
         Icon="/AutoZapret;component/Assets/AutoZapret.ico"
         Background="{DynamicResource Bg}">
     <Grid>
-    <Grid x:Name="Workspace">
+    <Grid x:Name="Workspace" PreviewGotKeyboardFocus="GuardWorkspaceFocus">
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="236" />
             <ColumnDefinition Width="*" />
@@ -1241,7 +1241,8 @@
             </StackPanel>
         </Border>
     </Grid>
-        <Grid x:Name="ChangesOverlay" Background="#80000000" Visibility="Collapsed" PreviewKeyDown="ChangelogKeyDown">
+        <Grid x:Name="ChangesOverlay" Background="#80000000" Visibility="Collapsed" PreviewKeyDown="ChangelogKeyDown"
+              KeyboardNavigation.TabNavigation="Cycle" KeyboardNavigation.ControlTabNavigation="Cycle" KeyboardNavigation.DirectionalNavigation="Cycle">
             <Border Width="500" VerticalAlignment="Center" Style="{StaticResource CardStyle}"
                     Background="{DynamicResource PopupSurface}" Padding="24">
                 <StackPanel>
@@ -1254,7 +1255,7 @@
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate>
                                     <Border BorderBrush="{DynamicResource Stroke}" BorderThickness="0,1,0,0" Padding="0,12">
-                                        <TextBlock Text="{Binding}" TextWrapping="Wrap" FontSize="14" LineHeight="21" Margin="0,0,8,0"/>
+                                        <TextBlock Text="{Binding}" Foreground="{DynamicResource Text}" TextWrapping="Wrap" FontSize="14" LineHeight="21" Margin="0,0,8,0"/>
                                     </Border>
                                 </DataTemplate>
                             </ItemsControl.ItemTemplate>

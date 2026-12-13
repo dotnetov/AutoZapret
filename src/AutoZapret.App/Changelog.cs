@@ -52,7 +52,7 @@ public partial class MainWindow
             ChangesVersion.Text = $"AutoZapret {MainViewModel.InstalledVersion}";
             ChangesList.ItemsSource = items;
             previousFocus = Keyboard.FocusedElement;
-            Workspace.IsEnabled = false;
+            Workspace.IsHitTestVisible = false;
             ChangesOverlay.Visibility = Visibility.Visible;
             ChangesScroll.ScrollToHome();
             CloseChanges.Focus();
@@ -73,9 +73,14 @@ public partial class MainWindow
     private void CloseChangelog(object sender, RoutedEventArgs e)
     {
         ChangesOverlay.Visibility = Visibility.Collapsed;
-        Workspace.IsEnabled = true;
+        Workspace.IsHitTestVisible = true;
         Keyboard.Focus(previousFocus);
         previousFocus = null;
+    }
+
+    private void GuardWorkspaceFocus(object sender, KeyboardFocusChangedEventArgs e)
+    {
+        if (ChangesOverlay?.Visibility == Visibility.Visible) e.Handled = true;
     }
 
     private void ChangelogKeyDown(object sender, KeyEventArgs e)
