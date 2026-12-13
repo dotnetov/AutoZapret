@@ -49,8 +49,8 @@ public partial class MainWindow
                 if (manual) Notify("Для этой версии нет списка изменений.", false);
                 return;
             }
-            ChangesVersion.Text = $"AutoZapret {MainViewModel.InstalledVersion}";
-            ChangesList.ItemsSource = items;
+            ChangesVersion.Text = $"v{MainViewModel.InstalledVersion}";
+            ChangesList.ItemsSource = items.Select((text, index) => new { Number = $"{index + 1:00}", Description = text }).ToArray();
             previousFocus = Keyboard.FocusedElement;
             Workspace.IsHitTestVisible = false;
             ChangesOverlay.Visibility = Visibility.Visible;
