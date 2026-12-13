@@ -55,9 +55,19 @@ public partial class App : Application
         open.Click += (_, _) => ShowWindow();
         var toggle = CreateTrayMenuItem("Включить / выключить");
         toggle.Click += async (_, _) => { if (_window is not null) await _window.ViewModel.ToggleProtectionAsync(); };
+        var updates = CreateTrayMenuItem("Проверить обновления");
+        updates.Click += async (_, _) =>
+        {
+            if (_window is null || _exiting) return;
+            ShowWindow();
+            _window.ViewModel.SelectedPageIndex = 4;
+            await _window.Dispatcher.InvokeAsync(() => _window.ShowChanges.BringIntoView(),
+                System.Windows.Threading.DispatcherPriority.Loaded);
+            await _window.ViewModel.CheckApplicationUpdateCommand.ExecuteAsync(null);
+        };
         var exit = CreateTrayMenuItem("Выйти и остановить");
         exit.Click += async (_, _) => await ExitAsync();
-        menu.Items.Add(open); menu.Items.Add(toggle); menu.Items.Add(new Separator()); menu.Items.Add(exit);
+        menu.Items.Add(open); menu.Items.Add(toggle); menu.Items.Add(updates); menu.Items.Add(new Separator()); menu.Items.Add(exit);
         _tray = new TaskbarIcon
         {
             ToolTipText = "AutoZapret",
